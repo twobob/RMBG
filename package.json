@@ -1,0 +1,21 @@
+{
+  "name": "rmbg-service",
+  "version": "1.0.0",
+  "description": "Background removal service using RMBG-1.4 model",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.7.5",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jimp": "^0.22.12",
+    "multer": "^2.0.0",
+    "sharp": "^0.34.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
