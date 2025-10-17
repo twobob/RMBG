@@ -42,7 +42,19 @@ Start the server:
 npm start
 ```
 
-Visit `http://localhost:3000/test` for the web interface (or your deployment servers URL).
+**Note for Windows users:** Some browsers and the Windows system curl may have connection issues to `http://localhost:3000/test` due to Windows networking/firewall configuration. However, the server works perfectly - you can access it via PowerShell or try different browsers:
+
+```powershell
+# Check status
+Invoke-WebRequest -Uri "http://localhost:3000/test/status" -UseBasicParsing
+
+# Test that web interface HTML exists
+Invoke-WebRequest -Uri "http://localhost:3000/test/" -UseBasicParsing
+
+# Note: Actual browser access may fail due to Windows networking issues
+```
+
+For deployment on servers, visit `http://localhost:3000/test` for the web interface (or your deployment server's URL).
 
 ## Live Demo
 
@@ -75,16 +87,16 @@ Remove background from an uploaded image.
 **Example using curl:**
 ```bash
 # Basic usage
-curl -X POST -F "image=@your-image.jpg" http://localhost:3000/test/remove-background --output result.png
+curl -X POST --form "image=@your-image.jpg" http://localhost:3000/test/remove-background --output result.png
 
 # With options
-curl -X POST -F "image=@your-image.jpg" "http://localhost:3000/test/remove-background?dilation=2&blur=1.5" --output result.png
+curl -X POST --form "image=@your-image.jpg" "http://localhost:3000/test/remove-background?dilation=2&blur=1.5" --output result.png
 
 # On your deployed server
-curl -X POST -F "image=@your-image.jpg" https://your-server.com/test/remove-background --output result.png
+curl -X POST --form "image=@your-image.jpg" https://your-server.com/test/remove-background --output result.png
 
 # On your deployed server with options
-curl -X POST -F "image=@your-image.jpg" "https://your-server.com/test/remove-background?dilation=2&blur=1.5" --output result.png
+curl -X POST --form "image=@your-image.jpg" "https://your-server.com/test/remove-background?dilation=2&blur=1.5" --output result.png
 ```
 
 ### GET /test/status
