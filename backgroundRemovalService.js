@@ -64,12 +64,12 @@ class BackgroundRemovalService {
             const modelPath = './models/RMBG-1.4';
             
             const configExists = fsSync.existsSync('./models/RMBG-1.4/config.json');
-            const modelExists = fsSync.existsSync('./models/RMBG-1.4/onnx/model_quantized.onnx');
+            const modelExists = fsSync.existsSync('./models/RMBG-1.4/onnx/model.onnx');
             
             console.log('=== FILE SYSTEM DEBUG ===');
             console.log('Current working directory:', process.cwd());
             console.log('Checking for ./models/RMBG-1.4/config.json:', configExists);
-            console.log('Checking for ./models/RMBG-1.4/onnx/model_quantized.onnx:', modelExists);
+            console.log('Checking for ./models/RMBG-1.4/onnx/model.onnx:', modelExists);
             
             this.debugInfo = {
                 cwd: process.cwd(),
